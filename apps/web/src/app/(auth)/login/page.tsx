@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/hooks/use-auth';
 import { AuthProvider } from '@/hooks/use-auth';
 
@@ -78,6 +79,13 @@ function LoginForm() {
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
+
+        <p className="text-center text-sm text-slate-500 mt-5">
+          Don't have an account?{' '}
+          <Link href="/register" className="text-amber-600 font-semibold hover:underline">
+            Create an account
+          </Link>
+        </p>
 
         {/* Quick-fill test accounts */}
         <div className="mt-6 pt-5 border-t border-slate-100">

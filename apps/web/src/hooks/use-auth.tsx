@@ -16,6 +16,7 @@ interface AuthContextType {
   user: ApiUser | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (firstName: string, lastName: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -48,6 +49,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     router.push('/dashboard');
   };
 
+  const register = async (firstName: string, lastName: string, email: string, password: string) => {
+    const data = await api.post<{ user: ApiUser }>('/auth/register', {
+      firstName, lastName, email, password,
+    });
+    setUser(data.user);
+    router.push('/dashboard');
+  };
+
   const logout = async () => {
     await api.post('/auth/logout');
     setUser(null);
@@ -55,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refresh }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refresh }}>
       {children}
     </AuthContext.Provider>
   );

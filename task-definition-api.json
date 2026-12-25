@@ -1,15 +1,16 @@
 {
   "family": "the-swagger-api",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "cpu": "512",
   "memory": "1024",
-  "executionRoleArn": "arn:aws:iam::550670296225:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::550670296225:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::481764314571:role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
       "name": "the-swagger-api",
-      "image": "550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/the-swagger-api:latest",
+      "image": "481764314571.dkr.ecr.ap-southeast-2.amazonaws.com/the-swagger-backend:latest",
       "essential": true,
       "portMappings": [
         {
@@ -18,26 +19,31 @@
         }
       ],
       "environment": [
-        { "name": "NODE_ENV", "value": "production" },
-        { "name": "PORT", "value": "4200" },
-        { "name": "JWT_EXPIRES_IN", "value": "7d" }
+        {
+          "name": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "name": "PORT",
+          "value": "4200"
+        },
+        {
+          "name": "JWT_EXPIRES_IN",
+          "value": "7d"
+        }
       ],
       "secrets": [
         {
           "name": "DATABASE_URL",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/pg-database-url-uI9PQM"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:481764314571:secret:the-swagger/pg-database-url-z03zax"
         },
         {
           "name": "JWT_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/jwt-secret-kPOHPQ"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:481764314571:secret:the-swagger/jwt-secret-OcinuG"
         },
         {
           "name": "COOKIE_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cookie-secret-O8ITRH"
-        },
-        {
-          "name": "CORS_ORIGIN",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:550670296225:secret:the-swagger/cors-origin-Qt4z4K"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:481764314571:secret:the-swagger/cookie-secret-Oz5s7S"
         }
       ],
       "logConfiguration": {
@@ -51,7 +57,7 @@
       "healthCheck": {
         "command": [
           "CMD-SHELL",
-          "wget -qO- http://localhost:4200/api/v1/health || exit 1"
+          "wget -qO- http://localhost:4200/api/docs || exit 1"
         ],
         "interval": 30,
         "timeout": 5,
